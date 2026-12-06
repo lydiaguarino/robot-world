@@ -28,6 +28,13 @@ and keeps the pixels crisp.
 | `bg_harbor_dock` | Cozy Pixel Harbor Shipping Dock |
 | `bg_village_crossroads` | Cozy Village Crossroads and Bridge |
 
+## App icon
+
+Not a background: run `tools/make_app_icon.sh "<file>"` instead. It needs a square picture,
+crops 110 px off each side (iOS rounds the corners itself, so a rounded border drawn into the
+picture would show as white slivers), scales to 1024x1024 and installs it as the `AppIcon`. The
+result has no transparency, which iOS requires. Current icon: `Watercolor Robot World Adventure.png`.
+
 ## Not handled yet
 
 Sprites with transparency and sprite sheets. When they arrive, see
