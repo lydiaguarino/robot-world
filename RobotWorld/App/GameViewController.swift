@@ -6,6 +6,8 @@ final class GameViewController: UIViewController {
     /// Fixed logical size every scene is laid out in. Scenes scale to fit the real screen.
     static let logicalSize = CGSize(width: 1366, height: 1024)
 
+    private var router: SceneRouter?
+
     override func loadView() {
         view = SKView()
     }
@@ -14,6 +16,7 @@ final class GameViewController: UIViewController {
         super.viewDidLoad()
         guard let skView = view as? SKView else { return }
         skView.ignoresSiblingOrder = true
+        router = SceneRouter(presenter: skView, buildScene: SceneFactory.make)
         #if DEBUG
         skView.showsFPS = true
         skView.showsNodeCount = true
@@ -23,10 +26,8 @@ final class GameViewController: UIViewController {
     // Present only once the view has its real size.
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        guard let skView = view as? SKView, skView.scene == nil, view.bounds.width > 0 else { return }
-        let scene = TitleScene(size: Self.logicalSize)
-        scene.scaleMode = .aspectFill
-        skView.presentScene(scene)
+        guard let router, router.current == nil, view.bounds.width > 0 else { return }
+        router.go(to: .title, fadeDuration: 0)
     }
 
     override var prefersStatusBarHidden: Bool { true }
