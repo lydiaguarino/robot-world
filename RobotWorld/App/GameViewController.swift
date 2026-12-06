@@ -27,7 +27,33 @@ final class GameViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         guard let router, router.current == nil, view.bounds.width > 0 else { return }
-        router.go(to: .title, fadeDuration: 0)
+        router.go(to: startScene, fadeDuration: 0)
+        runDebugTaps()
+    }
+
+    /// Normally the title. In debug builds, `-startScene placeholder` (any `SceneID` name) opens
+    /// that scene directly. See `DebugArguments` for all the launch arguments.
+    private var startScene: SceneID {
+        #if DEBUG
+        if let id = DebugArguments(ProcessInfo.processInfo.arguments).startScene { return id }
+        #endif
+        return .title
+    }
+
+    /// In debug builds, `-tap` taps hotspots by name a few seconds after the scene opens, one
+    /// every 3.5 seconds, so a screenshot can show what a tap does.
+    private func runDebugTaps() {
+        #if DEBUG
+        guard let skView = view as? SKView else { return }
+        let taps = DebugArguments(ProcessInfo.processInfo.arguments).taps
+        for (i, tap) in taps.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5 + 3.5 * Double(i)) {
+                guard let node = skView.scene?.childNode(withName: "//\(tap.name)") as? HotspotNode else { return }
+                node.onTap?()
+                if let spot = tap.spot { node.onTapAt?(spot) }
+            }
+        }
+        #endif
     }
 
     override var prefersStatusBarHidden: Bool { true }
