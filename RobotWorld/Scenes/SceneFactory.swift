@@ -8,7 +8,9 @@ enum SceneFactory {
         case .title:
             return TitleScene(size: size, router: router)
         case .forestClearing:
-            return ForestClearingScene(size: size, router: router)
+            return ForestClearingScene(id: id, size: size, router: router)
+        case .villageCrossroads, .forestRecyclingStation, .forestFarmyard, .harborDock:
+            return EnvironmentScene(id: id, size: size, router: router)
         case .placeholder, .cave, .stream:
             return PlaceholderScene(id: id, size: size, router: router)
         }

@@ -1,10 +1,11 @@
 import SpriteKit
 
-/// The first real scene: a sunlit forest clearing. The template for the other environments:
-/// background art, then tap areas placed as fractions of the picture.
-final class ForestClearingScene: BaseScene {
+/// The first real scene: a sunlit forest clearing. The exit to the village comes from
+/// `WorldMap`; the cave and stream are extras placed as fractions of the picture.
+final class ForestClearingScene: EnvironmentScene {
     override func didMove(to view: SKView) {
-        let art = setBackgroundArt(BackgroundArt.forestClearing.rawValue)
+        super.didMove(to: view)
+        guard let art else { return }
 
         // (u, v) are fractions of the picture, from its bottom-left corner.
         hotspot("cave", at: art.point(u: 0.77, v: 0.67), size: art.size(u: 0.12, v: 0.15), shape: .ellipse) { [weak self] in
@@ -15,7 +16,5 @@ final class ForestClearingScene: BaseScene {
         hotspot("stream", at: art.point(u: 0.77, v: 0.10), size: art.size(u: 0.12, v: 0.11), shape: .ellipse) { [weak self] in
             self?.router.go(to: .stream)
         }
-
-        addBackButton(to: .title)
     }
 }

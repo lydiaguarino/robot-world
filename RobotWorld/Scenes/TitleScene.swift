@@ -15,7 +15,7 @@ final class TitleScene: BaseScene {
 
         let size = CGSize(width: 260, height: 90)
         let button = HotspotNode(size: size, label: "Start") { [weak self] in
-            self?.router.go(to: .forestClearing)
+            self?.router.go(to: .villageCrossroads)
         }
         button.name = "start"
         button.zPosition = 50
