@@ -29,10 +29,26 @@ targets:
         INFOPLIST_KEY_UIStatusBarHidden: YES
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+  RobotWorldTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RobotWorldTests
+    dependencies:
+      - target: RobotWorld
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.robotworld.game.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   RobotWorld:
     build:
       targets:
         RobotWorld: all
+        RobotWorldTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - RobotWorldTests
