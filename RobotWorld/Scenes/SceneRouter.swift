@@ -33,11 +33,16 @@ final class SceneRouter {
     private(set) var previous: SceneID?
     private(set) var isTransitioning = false
 
+    /// Everything that changes while playing (litter, and later gardens): shared by all scenes
+    /// and kept here so it survives moving between scenes.
+    let world: World
+
     // Weak: the view already owns the scene, which owns the router.
     private weak var presenter: ScenePresenting?
     private let buildScene: SceneBuilder
 
-    init(presenter: ScenePresenting, buildScene: @escaping SceneBuilder) {
+    init(presenter: ScenePresenting, buildScene: @escaping SceneBuilder, world: World = World()) {
+        self.world = world
         self.presenter = presenter
         self.buildScene = buildScene
     }

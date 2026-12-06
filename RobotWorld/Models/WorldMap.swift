@@ -48,6 +48,32 @@ enum WorldMap {
         }
     }
 
+    /// Where litter may lie in an environment: open ground that is not under a building, a
+    /// plant or an exit tap area. Empty for environments without litter.
+    static func litterZones(for id: SceneID) -> [PictureZone] {
+        switch id {
+        case .villageCrossroads:
+            // The dirt in the middle of the crossroads, and the road north.
+            return [PictureZone(minU: 0.26, maxU: 0.74, minV: 0.22, maxV: 0.55),
+                    PictureZone(minU: 0.47, maxU: 0.54, minV: 0.58, maxV: 0.72)]
+        case .harborDock:
+            // The cobbled deck, and the dirt path down to the village.
+            return [PictureZone(minU: 0.20, maxU: 0.78, minV: 0.42, maxV: 0.58),
+                    PictureZone(minU: 0.13, maxU: 0.27, minV: 0.22, maxV: 0.36)]
+        default:
+            return []
+        }
+    }
+
+    /// How many pieces of litter each environment starts with.
+    static func litterCount(for id: SceneID) -> Int {
+        switch id {
+        case .villageCrossroads: return 8
+        case .harborDock: return 7
+        default: return 0
+        }
+    }
+
     /// Every environment you can walk to from `start`, including `start`.
     static func reachable(from start: SceneID) -> Set<SceneID> {
         var seen: Set<SceneID> = [start]
