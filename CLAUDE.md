@@ -55,7 +55,11 @@ Rules to keep:
   them in `Models/BackgroundArt.swift`, show them with `BaseScene.setBackgroundArt(_:)`, and
   describe tap areas as fractions of the picture with `sprite.point(u:v:)` and
   `sprite.size(u:v:)` so they stay lined up. The art is 16:9 and the scene is 4:3, so the sides
-  are cropped; see #8 for the decision on that.
+  are letterboxed, not cropped (decision in #8, see `Systems/ArtLayout.swift`): the picture is as
+  wide as the scene and centered, with dark green bars above and below (about 128 scene units
+  each). Never put a tap area where the picture is cropped, because there is no cropping: tap
+  areas on the art cannot leave the screen. iPads that are wider than 4:3 (the 11-inch ones)
+  crop the *scene* by about 70 units top and bottom, which still leaves the whole picture.
 
 ## Debugging
 

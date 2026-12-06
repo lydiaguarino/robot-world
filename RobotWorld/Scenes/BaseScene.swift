@@ -38,17 +38,15 @@ class BaseScene: SKScene {
         backgroundColor = color
     }
 
-    /// Shows a named image from the asset catalog filling the scene (aspect-fill, centered,
-    /// crisp pixels). Returns the sprite so hotspots can be placed relative to it with
-    /// `point(u:v:)`.
+    /// Shows a named image from the asset catalog as wide as the scene, centered, with the
+    /// scene's background color showing above and below (see `ArtLayout`). Crisp pixels.
+    /// Returns the sprite so hotspots can be placed relative to it with `point(u:v:)`.
     @discardableResult
     func setBackgroundArt(_ imageName: String) -> SKSpriteNode {
+        backgroundColor = Palette.night
         let sprite = SKSpriteNode(imageNamed: imageName)
         sprite.texture?.filteringMode = .nearest
-        if sprite.size.width > 0, sprite.size.height > 0 {
-            let scale = max(size.width / sprite.size.width, size.height / sprite.size.height)
-            sprite.size = CGSize(width: sprite.size.width * scale, height: sprite.size.height * scale)
-        }
+        sprite.size = ArtLayout.fittedSize(image: sprite.size, scene: size)
         sprite.position = CGPoint(x: size.width / 2, y: size.height / 2)
         sprite.zPosition = Self.backgroundZ
         addChild(sprite)
