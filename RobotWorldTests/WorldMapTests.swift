@@ -27,6 +27,10 @@ final class WorldMapTests: XCTestCase {
         for id in environments {
             for exit in WorldMap.exits(for: id) {
                 XCTAssertTrue((0...1).contains(exit.u) && (0...1).contains(exit.v), "\(id).\(exit.id) is off the picture")
+                XCTAssertGreaterThanOrEqual(exit.u - exit.width / 2, 0, "\(id).\(exit.id) sticks out of the picture")
+                XCTAssertLessThanOrEqual(exit.u + exit.width / 2, 1, "\(id).\(exit.id) sticks out of the picture")
+                XCTAssertGreaterThanOrEqual(exit.v - exit.height / 2, 0, "\(id).\(exit.id) sticks out of the picture")
+                XCTAssertLessThanOrEqual(exit.v + exit.height / 2, 1, "\(id).\(exit.id) sticks out of the picture")
                 XCTAssertNotEqual(exit.target, id, "\(id).\(exit.id) leads to itself")
             }
             XCTAssertEqual(Set(WorldMap.exits(for: id).map(\.id)).count, WorldMap.exits(for: id).count, "\(id) has duplicate exit ids")

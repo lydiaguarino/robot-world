@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0DF1369E3C86AF5DA938DD75 /* DebugArguments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048051B4C89560117A69B3FA /* DebugArguments.swift */; };
 		1F2CB3101C3718912FE59264 /* PlaceholderScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE02F53F5814565D58E0217 /* PlaceholderScene.swift */; };
+		2C996C3DDD44D6049ED498E2 /* ArtLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804C5FC9E43B8B1258196C08 /* ArtLayout.swift */; };
 		2CEA9E21EE40BCD79A03515C /* HotspotNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3FF28B183E8144F01EA6B3A /* HotspotNode.swift */; };
 		3A40F1A8C48173BBB1617C5C /* SceneRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AFA28361E271F1CDC61A07 /* SceneRouterTests.swift */; };
 		45B49B78CACE8B4DC1415A6D /* WorldMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDEB78726F43B4C96F6250B /* WorldMapTests.swift */; };
@@ -17,6 +18,7 @@
 		6122A77F2FF929FD9844410A /* BaseScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2194657FACAC63FE36E8BCAB /* BaseScene.swift */; };
 		63785BDD22CAEB1BF60BD594 /* BackgroundArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38A1CD8629713FB7789D5D0C /* BackgroundArt.swift */; };
 		675B2380866A275DDB95AAE0 /* SceneFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870493DE838B3DF26D416FE5 /* SceneFactory.swift */; };
+		693BA1589E3D20478625868E /* ArtLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391BA451E6E972571809CF0F /* ArtLayoutTests.swift */; };
 		6B12669E0F107D7A1C9A8798 /* SceneRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336ABBE0038EFE7C52D875FC /* SceneRouter.swift */; };
 		6C67AE560DC61750BC330057 /* BackgroundArtTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990A3CCE1C428EA728810DDF /* BackgroundArtTests.swift */; };
 		6ED824F2889D3791EE6B8E99 /* ForestClearingScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1F8F7882ACDC0BE8AED24C /* ForestClearingScene.swift */; };
@@ -56,6 +58,7 @@
 		333869073F507B518925058E /* RobotWorld.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RobotWorld.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		336ABBE0038EFE7C52D875FC /* SceneRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneRouter.swift; sourceTree = "<group>"; };
 		38A1CD8629713FB7789D5D0C /* BackgroundArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundArt.swift; sourceTree = "<group>"; };
+		391BA451E6E972571809CF0F /* ArtLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtLayoutTests.swift; sourceTree = "<group>"; };
 		3DA35EC585752F80E82DE4B6 /* WorldMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMap.swift; sourceTree = "<group>"; };
 		47AFA28361E271F1CDC61A07 /* SceneRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneRouterTests.swift; sourceTree = "<group>"; };
 		4B879DE9258DDF0496BB08D1 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -63,6 +66,7 @@
 		666090AB6416241030F7E7DC /* SceneID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneID.swift; sourceTree = "<group>"; };
 		69E977681634CE93495A0D0C /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		6E30242C0DF7C2E1C9566826 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		804C5FC9E43B8B1258196C08 /* ArtLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtLayout.swift; sourceTree = "<group>"; };
 		85EADFFD134D1EFC24C49A05 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		870493DE838B3DF26D416FE5 /* SceneFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneFactory.swift; sourceTree = "<group>"; };
 		990A3CCE1C428EA728810DDF /* BackgroundArtTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundArtTests.swift; sourceTree = "<group>"; };
@@ -124,6 +128,7 @@
 		75B4A053BCFE35F1A8703182 /* RobotWorldTests */ = {
 			isa = PBXGroup;
 			children = (
+				391BA451E6E972571809CF0F /* ArtLayoutTests.swift */,
 				990A3CCE1C428EA728810DDF /* BackgroundArtTests.swift */,
 				244FA322FFF3522A181C6CF8 /* DebugArgumentsTests.swift */,
 				0FF0963371DBDDC27312F18A /* HotspotLogicTests.swift */,
@@ -150,6 +155,7 @@
 		CD376F01AD60E6DBC97D49E8 /* Systems */ = {
 			isa = PBXGroup;
 			children = (
+				804C5FC9E43B8B1258196C08 /* ArtLayout.swift */,
 				048051B4C89560117A69B3FA /* DebugArguments.swift */,
 				B9838F77D282BF0861ACA52F /* HotspotLogic.swift */,
 			);
@@ -278,6 +284,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B3B84A4C348230B85ED3D28 /* AppDelegate.swift in Sources */,
+				2C996C3DDD44D6049ED498E2 /* ArtLayout.swift in Sources */,
 				63785BDD22CAEB1BF60BD594 /* BackgroundArt.swift in Sources */,
 				6122A77F2FF929FD9844410A /* BaseScene.swift in Sources */,
 				0DF1369E3C86AF5DA938DD75 /* DebugArguments.swift in Sources */,
@@ -301,6 +308,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				693BA1589E3D20478625868E /* ArtLayoutTests.swift in Sources */,
 				6C67AE560DC61750BC330057 /* BackgroundArtTests.swift in Sources */,
 				BEA22F58B0C4DBAF6474372A /* DebugArgumentsTests.swift in Sources */,
 				48A36AE08CC0AB50F0459AB5 /* HotspotLogicTests.swift in Sources */,
