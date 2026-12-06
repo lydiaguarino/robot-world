@@ -10,3 +10,7 @@ DerivedData/
 
 # Personal build settings (signing team etc.)
 Config/Local.xcconfig
+
+# Raw art uploads waiting to be processed (only the README is kept in Git).
+art-inbox/*
+!art-inbox/README.md
