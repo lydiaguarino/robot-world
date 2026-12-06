@@ -7,7 +7,9 @@ enum SceneFactory {
         switch id {
         case .title:
             return TitleScene(size: size, router: router)
-        case .placeholder:
+        case .forestClearing:
+            return ForestClearingScene(size: size, router: router)
+        case .placeholder, .cave, .stream:
             return PlaceholderScene(id: id, size: size, router: router)
         }
     }
