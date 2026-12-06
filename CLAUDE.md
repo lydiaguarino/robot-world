@@ -29,7 +29,7 @@ RobotWorld/
   Scenes/     one SKScene per screen; BaseScene, SceneID, SceneRouter, SceneFactory
   Nodes/      reusable sprite pieces (HotspotNode, Palette)
   Systems/    game rules. NO SpriteKit imports, so everything here is unit tested
-  Models/     plain data types (BackgroundArt)
+  Models/     plain data types (BackgroundArt, WorldMap, sprite names)
   Data/       JSON content, so content can change without code
   Resources/  Assets.xcassets (app icon), Art.xcassets (scene art)
 RobotWorldTests/   XCTest unit tests
@@ -43,6 +43,14 @@ Rules to keep:
 - **Navigation goes through `SceneRouter`.** Add a case to `SceneID`, then to `SceneFactory`
   (the one place mapping an id to a scene class). Scenes receive the router in their
   initializer; no globals or singletons.
+- **Changing game state lives in `World`** (`Systems/World.swift`: litter fields, the garden),
+  held by the `SceneRouter` so it survives moving between scenes. Rules are plain classes in
+  `Systems/` (`LitterField`, `Garden`) with a seedable random generator and an injectable clock;
+  scenes only draw them (`LitterNode`, `GardenBedNode`). Robots added later should act on these
+  same models, not on sprites.
+- **SpriteKit `size` and scale:** to draw a sprite smaller, set `sprite.size` to the scaled size
+  and leave `xScale` at 1. Setting `setScale` and then assigning `size` on the same sprite drew it
+  at the wrong size (found while building `GardenBedNode`).
 - **Tappable things are `HotspotNode`s** (`BaseScene.hotspot(...)`). Never read touches directly
   in a scene. Hotspot ids go in `node.name`. Tap targets are at least 72 scene units.
 - **Touches hit the topmost node, even a picture that does nothing, so a tap area must sit above
@@ -51,6 +59,8 @@ Rules to keep:
   on), so give overlapping nodes different z values.
 - **Keep working in a fixed 1366x1024 scene** (`GameViewController.logicalSize`, `aspectFill`).
   On some iPads the edges are cropped, so put important UI inside `BaseScene.safeRect`.
+- **Sprites** (litter, crops, plots) come from transparent sheets cut by `tools/cutout.swift`
+  (see `art-inbox/README.md`); their names are in `Models/Sprites.swift`.
 - **Art:** import backgrounds with `tools/import_background.sh` (see `art-inbox/README.md`), list
   them in `Models/BackgroundArt.swift`, show them with `BaseScene.setBackgroundArt(_:)`, and
   describe tap areas as fractions of the picture with `sprite.point(u:v:)` and
@@ -68,6 +78,8 @@ Parsed by `Systems/DebugArguments.swift`; debug builds only, except `-showHotspo
 
 - `-startScene <id>`: open any `SceneID` directly, e.g. `-startScene placeholder`
 - `-showHotspots`: outline every tap area in magenta
+- `-secondsPerStage <n>`: how long a crop growth stage lasts (default 12 s; the fastest crop is
+  ripe after 6 stages). `-secondsPerStage 2` lets you watch the farmyard garden grow in a minute.
 - `-tap 'start;Ellipse'`: tap those hotspots (by `node.name`) a few seconds after the scene opens,
   one every 3.5 seconds. `ground@900,150` taps `ground` at that scene spot (x,y in scene units,
   y up). The simulator cannot be tapped from the command line, so this is how a screenshot can
