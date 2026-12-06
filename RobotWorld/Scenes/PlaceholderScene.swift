@@ -26,7 +26,7 @@ final class PlaceholderScene: BaseScene {
         label.position = CGPoint(x: size.width / 2, y: size.height / 2 + 150)
         addChild(label)
 
-        addBackButton(to: .title)
+        addBackButton(to: router.previous ?? .title)
         addDemoHotspots()
     }
 
