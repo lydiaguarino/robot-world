@@ -1,0 +1,3 @@
+// Copy this file to Local.xcconfig (git-ignored) and fill in your own values.
+// Needed only to run on a real iPad. Find your team ID in Xcode > Settings > Accounts.
+DEVELOPMENT_TEAM = YOURTEAMID

@@ -1,0 +1,12 @@
+# Xcode
+xcuserdata/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+.build/
+DerivedData/
+.DS_Store
+
+# Personal build settings (signing team etc.)
+Config/Local.xcconfig
