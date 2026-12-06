@@ -35,7 +35,29 @@ crops 110 px off each side (iOS rounds the corners itself, so a rounded border d
 picture would show as white slivers), scales to 1024x1024 and installs it as the `AppIcon`. The
 result has no transparency, which iOS requires. Current icon: `Watercolor Robot World Adventure.png`.
 
+## Sprite sheets (transparent background)
+
+`tools/cutout.swift` cuts a sheet into one image per sprite and installs them in
+`Art.xcassets` as `<prefix>_<row>_<column>` (counting from 1, reading order):
+
+```sh
+swiftc -O tools/cutout.swift -o /tmp/cutout
+/tmp/cutout "art-inbox/<sheet>.png" <prefix> [--only 2_1,2_2] [--contact /tmp/check.png]
+```
+
+It finds each sprite as a connected shape and attaches small fragments (glass shards, crumbs) to
+the nearest bigger shape. `--contact` writes a picture of everything it found, so you can check
+it before trusting the result. `--only` installs just some. Options for awkward sheets
+(`--join`, `--small`, `--attach`, `--min`, `--alpha`) are explained at the top of the file.
+
+| Prefix | Sheet | Contents |
+|---|---|---|
+| `litter` | Watercolor Litter Sprite Sheet | 37 pieces of litter (4 rows). The two foam containers in row 4 stay together as one sprite because their soft edges touch. |
+| `crop` | Pixel Art Farm Crop Growth Sprite Sheet | 6 crops (rows: cabbage, carrot, tomato, wheat, corn, pumpkin) x 7 growth stages (columns, seeds to ripe). Cut with `--join 0` because the ripe plants nearly touch. |
+| `plot` | Pixel Farm Plot Tiles and Accessories | Only `plot_2_1` (empty wooden-fenced bed) is installed so far. Run again without `--only` if more is needed. |
+
+The names are listed in `Models/Sprites.swift`; a unit test checks they all load.
+
 ## Not handled yet
 
-Sprites with transparency and sprite sheets. When they arrive, see
-`dragon-riders/tools/art_tool.swift` for how that project cuts them out.
+Animated sprite sheets (frames that play in order).
