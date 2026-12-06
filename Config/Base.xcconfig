@@ -1,0 +1,3 @@
+// Shared build settings. Personal settings (like your Apple signing team) go in
+// Config/Local.xcconfig, which is git-ignored. The "?" makes the include optional.
+#include? "Local.xcconfig"
