@@ -27,6 +27,13 @@ final class DebugArgumentsTests: XCTestCase {
         XCTAssertEqual(args.taps, [.init(name: "ground", spot: CGPoint(x: 900, y: 150)), .init(name: "door", spot: nil)])
     }
 
+    func testSecondsPerStage() {
+        XCTAssertEqual(DebugArguments(["-secondsPerStage", "2.5"]).secondsPerStage, 2.5)
+        XCTAssertNil(DebugArguments(["-secondsPerStage", "0"]).secondsPerStage)
+        XCTAssertNil(DebugArguments(["-secondsPerStage", "fast"]).secondsPerStage)
+        XCTAssertNil(DebugArguments([]).secondsPerStage)
+    }
+
     func testMalformedTapsAreDropped() {
         XCTAssertTrue(DebugArguments(["-tap", "@1,2;ground@oops"]).taps.isEmpty)
     }

@@ -22,7 +22,21 @@ class EnvironmentScene: BaseScene {
         for exit in WorldMap.exits(for: id) {
             addExit(exit, on: art)
         }
+        addLitter(on: art)
         addBackButton(to: router.previous ?? .title)
+    }
+
+    /// The litter lying in this environment. Tapping a piece moves it somewhere else.
+    private func addLitter(on art: SKSpriteNode) {
+        guard let field = router.world.litter[id] else { return }
+        for piece in field.pieces {
+            let node = LitterNode(piece: piece) { [weak field, weak art] in
+                guard let field, let art, let spot = field.relocate(id: piece.id) else { return nil }
+                return art.point(u: spot.x, v: spot.y)
+            }
+            node.position = art.point(u: piece.position.x, v: piece.position.y)
+            addChild(node)
+        }
     }
 
     private func addExit(_ exit: Exit, on art: SKSpriteNode) {

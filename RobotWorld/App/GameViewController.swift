@@ -16,7 +16,7 @@ final class GameViewController: UIViewController {
         super.viewDidLoad()
         guard let skView = view as? SKView else { return }
         skView.ignoresSiblingOrder = true
-        router = SceneRouter(presenter: skView, buildScene: SceneFactory.make)
+        router = SceneRouter(presenter: skView, buildScene: SceneFactory.make, world: makeWorld())
         #if DEBUG
         skView.showsFPS = true
         skView.showsNodeCount = true
@@ -29,6 +29,16 @@ final class GameViewController: UIViewController {
         guard let router, router.current == nil, view.bounds.width > 0 else { return }
         router.go(to: startScene, fadeDuration: 0)
         runDebugTaps()
+    }
+
+    /// The game world. In debug builds `-secondsPerStage 2` speeds up plant growth.
+    private func makeWorld() -> World {
+        #if DEBUG
+        if let seconds = DebugArguments(ProcessInfo.processInfo.arguments).secondsPerStage {
+            return World(secondsPerStage: seconds)
+        }
+        #endif
+        return World()
     }
 
     /// Normally the title. In debug builds, `-startScene placeholder` (any `SceneID` name) opens
